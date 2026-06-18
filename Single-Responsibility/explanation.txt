@@ -1,0 +1,67 @@
+Single Responsibility -> 
+
+S — Single Responsibility Principle (SRP)
+Definition
+
+A class should have only ONE reason to change.
+
+Or even simpler:
+
+One class = one job.
+
+Bad Example ❌
+
+Imagine a student report card system:
+
+class Student:
+    def calculate_grade(self):
+        pass
+
+    def save_to_database(self):
+        pass
+
+    def print_report(self):
+        pass
+
+This class has 3 jobs:
+
+Calculate grades
+Save data
+Print reports
+
+If any of these change, you must modify the same class.
+
+Good Example ✅
+class Student:
+    pass
+
+class GradeCalculator:
+    def calculate_grade(self):
+        pass
+
+class DatabaseManager:
+    def save(self):
+        pass
+
+class ReportPrinter:
+    def print_report(self):
+        pass
+
+Now:
+
+Student stores student data
+GradeCalculator calculates grades
+DatabaseManager saves data
+ReportPrinter prints reports
+
+Each class has one responsibility.
+
+Real-life Example
+
+A teacher:
+
+Teaches students
+Doesn't drive the school bus
+Doesn't repair computers
+
+Everyone has one job.

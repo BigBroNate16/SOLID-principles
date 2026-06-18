@@ -1,0 +1,62 @@
+D — Dependency Inversion Principle (DIP)
+Definition
+
+High-level modules should not depend on low-level modules. Both should depend on abstractions.
+
+ELI5 version:
+
+Depend on a general idea, not a specific thing.
+
+Bad Example ❌
+class MySQLDatabase:
+    def save(self):
+        print("Saved to MySQL")
+class App:
+    def __init__(self):
+        self.database = MySQLDatabase()
+
+Problem:
+
+If you switch to PostgreSQL, you must change App.
+
+Good Example ✅
+class Database:
+    def save(self):
+        pass
+class MySQLDatabase(Database):
+    def save(self):
+        print("Saved to MySQL")
+class PostgreSQLDatabase(Database):
+    def save(self):
+        print("Saved to PostgreSQL")
+class App:
+    def __init__(self, database):
+        self.database = database
+
+Usage:
+
+db = MySQLDatabase()
+
+app = App(db)
+
+Or:
+
+db = PostgreSQLDatabase()
+
+app = App(db)
+
+No changes to App.
+
+Real-life Example
+
+Think of charging your phone.
+
+Your phone depends on a USB port standard, not on a specific charger brand.
+
+Whether it's Samsung, Anker, or Apple:
+
+Phone --> USB Interface
+
+not
+
+Phone --> Samsung Charger Only

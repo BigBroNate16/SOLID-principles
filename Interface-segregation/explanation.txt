@@ -1,0 +1,63 @@
+I — Interface Segregation Principle (ISP)
+Definition
+
+Clients should not be forced to depend on methods they don't use.
+
+Simple version:
+
+Don't make classes implement unnecessary stuff.
+
+Bad Example ❌
+class Worker:
+    def work(self):
+        pass
+
+    def eat(self):
+        pass
+
+Robot:
+
+class Robot(Worker):
+    def work(self):
+        print("Working")
+
+    def eat(self):
+        pass
+
+Robots don't eat!
+
+You're forcing Robot to implement something useless.
+
+Good Example ✅
+
+Split responsibilities:
+
+class Workable:
+    def work(self):
+        pass
+class Eatable:
+    def eat(self):
+        pass
+
+Human:
+
+class Human(Workable, Eatable):
+    pass
+
+Robot:
+
+class Robot(Workable):
+    pass
+
+Now Robot only gets what it needs.
+
+Real-life Example
+
+Imagine a TV remote.
+
+You only want:
+
+Power
+Volume
+
+You don't want 500 useless buttons you'll never press.

@@ -1,0 +1,54 @@
+L — Liskov Substitution Principle (LSP)
+Definition
+
+A child class should be able to replace its parent class without breaking the program.
+
+Simple version:
+
+If something is a child of another class, it should behave like that parent.
+
+Bad Example ❌
+class Bird:
+    def fly(self):
+        print("Flying")
+class Penguin(Bird):
+    def fly(self):
+        raise Exception("Penguins can't fly")
+
+Now:
+
+bird = Penguin()
+bird.fly()
+
+Boom 💥
+
+Program breaks.
+
+Penguin is not behaving like a normal Bird.
+
+Good Example ✅
+class Bird:
+    pass
+
+class FlyingBird(Bird):
+    def fly(self):
+        print("Flying")
+class Eagle(FlyingBird):
+    pass
+
+class Penguin(Bird):
+    pass
+
+Now nobody expects Penguins to fly.
+
+Real-life Example
+
+Suppose every vehicle can move.
+
+A car moves.
+
+A motorcycle moves.
+
+Good.
+
+But if you create a vehicle subclass that suddenly cannot move, you've broken expectations.

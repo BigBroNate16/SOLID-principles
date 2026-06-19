@@ -83,7 +83,7 @@ else:
 
 calculator = ShippingCalculator()
 cost = calculator.get_cost(method)
-
+ 
 print(f"Total Shipping Cost: KES {cost}")
 
 
